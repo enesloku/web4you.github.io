@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ - Web4You</title>
+<link rel="stylesheet" href="faq.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><img src="Logo_White_Text.png" alt="Web4You Logo"></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html#team">Team</a>
+    <a href="about.html">Über uns</a>
+    <a href="faq.html" class="active">FAQ</a>
+    <a href="pricing.html">Preise & Pakete</a>
+    <button id="themeToggle">🌙</button>
+  </div>
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<header>
+  <h1>Häufige Fragen</h1>
+  <p>Antworten auf wichtige Fragen</p>
+</header>
+
+<section>
+  <div class="faq-container">
+    <div class="faq-item">
+      <h3>Wie lange dauert die Erstellung einer Website?</h3>
+      <p>Die Dauer hängt vom gewählten Paket ab. Das Basic-Paket dauert etwa 1–2 Wochen, das Business-Paket 2–3 Wochen und das Premium-Paket 3–4 Wochen. Bei einer Komplexen Anforderungen ist eine individuelle Zeitschätzung möglich.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Ist die Website mobil optimiert?</h3>
+      <p>Ja, alle unsere Webseiten sind vollständig responsive und optimiert für alle Geräte (Desktop, Tablet, Mobile). Das ist bei allen Paketen Standard.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Kann ich meine Website später aktualisieren?</h3>
+      <p>Ja, natürlich! Im Business- und Premium-Paket ist monatlicher Support enthalten. Bei Änderungswünschen können Sie uns direkt kontaktieren. Das Basic-Paket kann optional mit Support erweitert werden.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Was kostet eine Website insgesamt?</h3>
+      <p>Die Preisspanne liegt zwischen €150 für Basic-Websites bis €500 für Premium-Lösungen. Es gibt keine versteckten Kosten. Sehen Sie unsere <a href="pricing.html" class="faq-link">Preisübersicht</a> für mehr Details.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Kümmert ihr euch auch um SEO?</h3>
+      <p>Ja! Im Basic-Paket ist eine Basis-SEO-Optimierung enthalten. Das Business- und Premium-Paket beinhalten erweiterte SEO-Optimierung für bessere Google-Rankings und mehr organische Besucher.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Wie gut ist der Kundenservice?</h3>
+      <p>Kundensupport ist unsere Priorität! Das Business-Paket bietet 3 Monate Support, das Premium-Paket bietet kontinuierlichen Support. Wir sind per Email und Telefon erreichbar.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Wird die Website sich bei Google anzei­gen?</h3>
+      <p>Ja! Wir registrieren jede neue Website bei Google Search Console und Bing Webmaster Tools. Mit unseren SEO-Maßnahmen wird Ihre Website in den Suchergebnissen sichtbar.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Brauche ich technisches Wissen?</h3>
+      <p>Nein! Sie brauchen kein technisches Wissen. Unser Team kümmert sich um alles. Sie müssen nur Ihre Inhalte und Anforderungen bereitstellen.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Kann ich die Website in Zukunft verkaufen?</h3>
+      <p>Ja, Sie sind der Eigentümer Ihrer Website. Sie können diese jederzeit weiterverkaufen oder an jemand anderen übergeben.</p>
+    </div>
+
+    <h2 class="faq-section-heading">Noch Fragen?</h2>
+    <p class="faq-intro">Falls Sie weitere Fragen haben, kontaktieren Sie uns direkt! Unser Team antwortet innerhalb von 24 Stunden.</p>
+    <div class="faq-actions">
+      <a href="mailto:info@web4you.de" class="faq-button">Email senden</a>
+      <a href="tel:+436641234567" class="faq-button secondary">Anrufen</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Web4You - Alle Rechte vorbehalten
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('active');
+    });
+  }
+
+  const navItems = document.querySelectorAll('.nav-links a');
+  navItems.forEach(item => {
+    item.addEventListener('click', function() {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  const themeToggle = document.getElementById('themeToggle');
+  const htmlElement = document.documentElement;
+
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+    themeToggle.textContent = '☀️';
+  }
+
+  themeToggle.addEventListener('click', function() {
+    document.body.classList.toggle('dark-mode');
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  });
+
+  const backToTop = document.createElement('button');
+  backToTop.textContent = '↑';
+  backToTop.id = 'backToTop';
+  document.body.appendChild(backToTop);
+
+  window.addEventListener('scroll', () => {
+    backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

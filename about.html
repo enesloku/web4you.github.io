@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Über uns - Web4You</title>
+<link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><img src="Logo_White_Text.png" alt="Web4You Logo"></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html#team">Team</a>
+    <a href="about.html" class="active">Über uns</a>
+    <a href="faq.html">FAQ</a>
+    <a href="pricing.html">Preise & Pakete</a>
+    <button id="themeToggle">🌙</button>
+  </div>
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<header>
+  <h1>Über Web4You</h1>
+  <p>Ihr Partner für professionelle Weblösungen seit 2026</p>
+</header>
+
+<section>
+  <h2>Unsere Geschichte</h2>
+  <div class="section-intro">
+    <p>Web4You wurde 2026 gegründet mit der Vision, kleine und mittlere Unternehmen in die digitale Welt zu bringen. Was als engagiertes Team von vier Webdesignern begann, entwickelt sich Schritt für Schritt zu einer starken Marke im Bereich Webdesign und digitale Lösungen.</p>
+    <p>Unsere Mission ist es, professionelle und bezahlbare Webseiten für Unternehmen aller Größen zu schaffen. Wir sind davon überzeugt, dass jedes Unternehmen eine starke Online-Präsenz verdient, um in der heutigen digitalen Welt sichtbar und wettbewerbsfähig zu sein.</p>
+    <p>Mit unserem Team aus vier motivierten Webdesignern kombinieren wir Kreativität, technisches Know-how und modernes Design. Unser Ziel ist es, nicht nur optisch ansprechende Webseiten zu erstellen, sondern nachhaltige und wirkungsvolle digitale Lösungen zu entwickeln, die Unternehmen beim Wachsen unterstützen.</p>
+  </div>
+</section>
+
+<section class="values-section">
+  <h2>Unsere Werte</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <h3>💼 Professionalität</h3>
+      <p>Wir liefern professionelle Lösungen, die den höchsten Standards entsprechen und Ihre Erwartungen übertreffen.</p>
+    </div>
+    <div class="feature-item">
+      <h3>🤝 Partnerschaft</h3>
+      <p>Wir sehen unsere Kunden als Partner. Ihr Erfolg ist unser Erfolg, und wir arbeiten eng mit Ihnen zusammen.</p>
+    </div>
+    <div class="feature-item">
+      <h3>🚀 Innovation</h3>
+      <p>Die Welt des Webs entwickelt sich schnell. Wir bleiben immer am Puls der Technologie und neuester Trends.</p>
+    </div>
+    <div class="feature-item">
+      <h3>✅ Qualität</h3>
+      <p>Qualität ist nicht verhandelbar. Jedes Projekt wird mit größter Sorgfalt und Attention to Detail umgesetzt.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Warum Web4You?</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>🎯 Ergebnisorientiert</h3>
+      <p>Wir fokussieren auf messbare Ergebnisse. Nicht nur schöne Websites, sondern Websites die verkaufen.</p>
+    </div>
+    <div class="card">
+      <h3>⏱️ Schnelle Umsetzung</h3>
+      <p>Effiziente Prozesse ermöglichen es uns, Projekte schnell umzusetzen, ohne dabei Qualität zu opfern.</p>
+    </div>
+    <div class="card">
+      <h3>💰 Transparente Preise</h3>
+      <p>Keine versteckten Kosten. Sie wissen genau, wofür Sie zahlen und was Sie bekommen.</p>
+    </div>
+    <div class="card">
+      <h3>🛟 Kontinuierlicher Support</h3>
+      <p>Nach dem Launch unterstützen wir Sie bei Updates, Wartung und technischen Fragen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <h2>Unsere Erfolge</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🚀</div>
+      <h3 class="stat-number">500</h3>
+      <p class="stat-label">Projekte</p>
+      <p class="stat-description">erfolgreich abgeschlossen</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">😊</div>
+      <h3 class="stat-number">200</h3>
+      <p class="stat-label">Kunden</p>
+      <p class="stat-description">fühlen sich gut betreut</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <h3 class="stat-number">98</h3>
+      <p class="stat-label">Zufriedenheit</p>
+      <p class="stat-description">Prozent Erfolgsquote</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <h3 class="stat-number">5</h3>
+      <p class="stat-label">Auszeichnungen</p>
+      <p class="stat-description">in den letzten Jahren</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Web4You - Alle Rechte vorbehalten
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('active');
+    });
+  }
+
+  const navItems = document.querySelectorAll('.nav-links a');
+  navItems.forEach(item => {
+    item.addEventListener('click', function() {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  const themeToggle = document.getElementById('themeToggle');
+  const htmlElement = document.documentElement;
+
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+    themeToggle.textContent = '☀️';
+  }
+
+  themeToggle.addEventListener('click', function() {
+    document.body.classList.toggle('dark-mode');
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  });
+
+  const backToTop = document.createElement('button');
+  backToTop.textContent = '↑';
+  backToTop.id = 'backToTop';
+  document.body.appendChild(backToTop);
+
+  window.addEventListener('scroll', () => {
+    backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

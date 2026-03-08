@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web4You - Professionelle Websites</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><img src="Logo_White_Text.png" alt="Web4You Logo"></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#team">Team</a>
+    <a href="about.html">Über uns</a>
+    <a href="faq.html">FAQ</a>
+    <a href="pricing.html">Preise & Pakete</a>
+    <button id="themeToggle">🌙</button>
+  </div>
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<header id="home">
+  <h1>Moderne Websites für Ihr Business</h1>
+  <p>Wir erstellen professionelle und individuelle Webseiten für Unternehmen.</p>
+  <a href="#services" class="cta-button">Mehr erfahren</a>
+</header>
+
+<section class="team-section" id="team">
+  <h2>Unser Team</h2>
+  <div class="team-grid">
+    <div class="team-member">
+      <img src="Mirsi Kiri.jpg" alt="Mirsi Kiri">
+      <h3>Mirsi Kiri</h3>
+      <p class="role">Design und Layout</p>
+      <p class="bio">Kreativer Designer mit Fokus auf modernes Layout und benutzerfreundliches Webdesign.</p>
+    </div>
+    <div class="team-member">
+      <img src="Enes Loku.jpg" alt="Enes Loku">
+      <h3>Enes Loku</h3>
+      <p class="role">Senior Developer</p>
+      <p class="bio">Spezialist für Backend-Entwicklung, API-Design und SEO Optimisierung.</p>
+    </div>
+    <div class="team-member">
+      <img src="Zhoslina Sterkaj.jpg" alt="Zhoslina Sterkaj">
+      <h3>Zhoslina Sterkaj</h3>
+      <p class="role">Marketing</p>
+      <p class="bio">Marketing-Spezialist mit Fokus auf digitale Strategien, Markenaufbau und messbares Wachstum.</p>
+    </div>
+    <div class="team-member">
+      <img src="Erdis Alushi.png" alt="Erdis Alushi">
+      <h3>Erdis Alushi</h3>
+      <p class="role">Customer Support Manager</p>
+      <p class="bio">Kümmert sich um alle Fragen unserer Kunden.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <h2>Unsere Leistungen</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>🎨 Webdesign</h3>
+      <p>Modernes und professionelles Design für Ihr Unternehmen. Responsive, intuitiv und benutzerfreundlich.</p>
+    </div>
+    <div class="card">
+      <h3>🔍 SEO Optimierung</h3>
+      <p>Bessere Sichtbarkeit in Suchmaschinen. Wir optimieren Ihre Website für die Rankings.</p>
+    </div>
+    <div class="card">
+      <h3>💬 Support</h3>
+      <p>Langfristige Betreuung und technischer Support. Wir sind immer für Sie da.</p>
+    </div>
+    <div class="card">
+      <h3>⚡ Performance</h3>
+      <p>Blitzschnelle Ladezeiten und optimale Performance auf allen Geräten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <h2>Kundenbewertungen</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="stars">⭐⭐⭐⭐⭐</p>
+      <p>"Web4You hat unsere Website wunderbar gestaltet. Das Team war sehr professionell und responsiv. Unsere Umsätze haben sich seitdem verdoppelt!"</p>
+      <p>- Max Hoffmann, Geschäftsführer</p>
+    </div>
+    <div class="testimonial-card">
+      <p class="stars">⭐⭐⭐⭐⭐</p>
+      <p>"Großartig! Unsere neue Website lädt schneller und sieht fantastisch aus. Der Support ist immer erreichbar und kompetent."</p>
+      <p>- Sarah Bauer, Inhaberin</p>
+    </div>
+    <div class="testimonial-card">
+      <p class="stars">⭐⭐⭐⭐⭐</p>
+      <p>"Das beste Preis-Leistungs-Verhältnis im Markt. Web4You hat uns geholfen, online präsent zu werden. Sehr empfehlenswert!"</p>
+      <p>- Peter Krause, Finanzberater</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Bereit für eine neue Website?</h2>
+  <p>Lassen Sie uns Ihre Online-Präsenz gestalten!</p>
+  <a href="pricing.html" class="cta-button-primary">Jetzt Angebot anfragen</a>
+</section>
+
+<footer>
+  © 2026 Web4You - Alle Rechte vorbehalten
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('active');
+    });
+  }
+
+  const navItems = document.querySelectorAll('.nav-links a');
+  navItems.forEach(item => {
+    item.addEventListener('click', function() {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  const themeToggle = document.getElementById('themeToggle');
+  const htmlElement = document.documentElement;
+
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+    themeToggle.textContent = '☀️';
+  }
+
+  themeToggle.addEventListener('click', function() {
+    document.body.classList.toggle('dark-mode');
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  });
+
+  const backToTop = document.createElement('button');
+  backToTop.textContent = '↑';
+  backToTop.id = 'backToTop';
+  document.body.appendChild(backToTop);
+
+  window.addEventListener('scroll', () => {
+    backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
